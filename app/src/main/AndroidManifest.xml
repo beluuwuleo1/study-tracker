@@ -1,0 +1,11 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application android:theme="@android:style/Theme.Material.NoActionBar" android:label="Study Tracker" android:allowBackup="true">
+        <activity android:name=".SettingsActivity" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_CONFIGURE"/></intent-filter>
+        </activity>
+        <receiver android:name=".StudyWidget" android:exported="true" android:label="Study Tracker">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/><action android:name="com.beluuwuleo1.studytracker.COMPLETE_TASK"/><action android:name="com.beluuwuleo1.studytracker.RESET_DAY"/></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/study_widget_info"/>
+        </receiver>
+    </application>
+</manifest>
